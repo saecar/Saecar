@@ -200,7 +200,7 @@ export default function Home({
 
     return (
         <AppLayout>
-            <div>
+            <div className="pt-24">
             <Head title="Beranda - Saecar Fadhillah" />
 
             <Elias
@@ -214,34 +214,6 @@ export default function Home({
                 marquee
                 outlineLastLetters={['D', 'H']}
                 motion={{ depth: { portrait: 0 } }}
-                navLinks={{
-                    left: [
-                        {
-                            label: 'Beranda',
-                            href: HomeWebController.index.url(),
-                            active: true,
-                        },
-                        {
-                            label: 'Portofolio',
-                            href: '#portofolio',
-                        },
-                    ],
-                    right: [
-                        {
-                            label: 'Prestasi',
-                            href: '#prestasi',
-                        },
-                        {
-                            label: 'Harga Jasa',
-                            href: '#harga-jasa',
-                        },
-                    ],
-                }}
-                navCta={{
-                    label: 'Chat',
-                    href: ChatWebController.index.url(),
-                }}
-                navStatus={{ label: 'Open for work', detail: 'Proyek baru' }}
                 intro={{
                     roles: ['Web Developer', 'Laravel', 'Fullstack'],
                     headline: [

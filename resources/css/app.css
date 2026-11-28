@@ -550,3 +550,10 @@ textarea:focus-visible,
     transition: opacity 200ms ease;
 }
 .hover-spotlight:hover::after { opacity: 1; }
+
+/* Outline marquee letters */
+.ea-marquee-outline-char {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--text);
+    text-stroke: 1.5px var(--text);
+}
