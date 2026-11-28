@@ -551,9 +551,11 @@ export default function Home({
                                     )} 
                                 </div>
                             </li>
-                        
-        )
-                    </div>
+                        ))}
+                    </ul>
+                )}
+            </Reveal>
+
         </AppLayout>
     );
 }
