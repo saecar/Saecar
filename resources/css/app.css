@@ -6,13 +6,30 @@
 
 @theme {
     --bg: #0a0a0a;
-    --surface: #171717;
-    --surface-2: #1e1e1e;
-    --border: rgba(255,255,255,0.10);
-    --border-strong: rgba(255,255,255,0.20);
+    --surface: #141414;
+    --surface-2: #1c1c1c;
+    --border: rgba(255, 255, 255, 0.12);
+    --border-strong: rgba(255, 255, 255, 0.24);
     --text: #fafafa;
-    --text-muted: #737373;
-    --text-faint: #5a5a5a;
+    --text-muted: #a1a1aa;
+    --text-faint: #71717a;
+    --primary: #ff4a2b;
+
+    --color-background: #0a0a0a;
+    --color-foreground: #fafafa;
+    --color-border: rgba(255, 255, 255, 0.12);
+    --color-border-strong: rgba(255, 255, 255, 0.24);
+    --color-skin: rgba(255, 255, 255, 0.14);
+
+    --color-ea-page: #0a0a0a;
+    --color-ea-surface: #141414;
+    --color-ea-surface-2: #1c1c1c;
+    --color-ea-sheet: #141414;
+    --color-ea-paper: #1c1c1c;
+    --color-ea-ink: #fafafa;
+    --color-ea-body: #d4d4d8;
+    --color-ea-muted: #a1a1aa;
+    --color-ea-accent: #ff4a2b;
 
     --font-sans:
         'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif,
@@ -241,7 +258,8 @@ textarea:focus-visible,
 }
 
 .btn-pill-primary:hover:not(:disabled) {
-    background-color: rgba(0,0,0,0.3);
+    background-color: #e4e4e7;
+    color: var(--color-background);
 }
 
 /* Reveal anchor */
@@ -560,5 +578,5 @@ textarea:focus-visible,
 
 /* Sembunyikan HeroNavbar Elias - hanya AppLayout navbar yang tampil */
 .ea-nav {
-    display: none;
+    display: none !important;
 }

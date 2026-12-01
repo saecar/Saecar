@@ -67,9 +67,9 @@ export default function AppLayout({
     return (
         <div className="flex min-h-screen flex-col bg-ea-page font-sans text-ea-ink">
             {!hideHeader && (
-                <header className="border-b border-black/10">
+                <header className="border-b border-white/10">
                     <div className="site-wrap">
-                        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.06] py-2 text-xs">
+                        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] py-2 text-xs">
                             <p className="font-mono text-[11px] font-medium tracking-[0.06em] text-ea-ink/65 uppercase">
                                 Open for work · Proyek baru
                             </p>
@@ -213,7 +213,7 @@ export default function AppLayout({
                                     onClick={() =>
                                         setMobileOpen((prev) => !prev)
                                     }
-                                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-black/20 text-ea-ink"
+                                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-white/20 text-ea-ink"
                                 >
                                     {mobileOpen ? (
                                         <XIcon
@@ -231,7 +231,7 @@ export default function AppLayout({
                         </nav>
 
                         {mobileOpen && (
-                            <div className="border-t border-black/[0.08] py-3 md:hidden">
+                            <div className="border-t border-white/10 py-3 md:hidden">
                                 <ul className="flex flex-col">
                                     {allNav.map((item) => (
                                         <li key={item.key}>
@@ -279,7 +279,7 @@ export default function AppLayout({
             )}
 
             {hideHeader && user && (
-                <div className="border-b border-black/[0.08] bg-ea-paper/70">
+                <div className="border-b border-white/10 bg-ea-paper/70">
                     <div className="site-wrap flex flex-wrap items-center justify-between gap-2 py-1 font-mono text-xs">
                         <span className="text-ea-ink/70">
                             Masuk sebagai{' '}
@@ -313,7 +313,7 @@ export default function AppLayout({
             {(flash?.success || flash?.error) && (
                 <div className="site-wrap mt-6">
                     {flash.success && (
-                        <div className="flex items-center gap-3 rounded-[12px] border border-black/20 bg-ea-paper px-4 py-3 text-sm">
+                        <div className="flex items-center gap-3 rounded-[12px] border border-white/20 bg-ea-paper px-4 py-3 text-sm">
                             <CheckCircle2Icon
                                 className="h-4 w-4 shrink-0 text-ea-ink"
                                 strokeWidth={2}
@@ -335,7 +335,7 @@ export default function AppLayout({
 
             <main className="flex-1">{children}</main>
 
-            <footer className="border-t border-black/10 py-12">
+            <footer className="border-t border-white/10 py-12">
                 <div className="site-wrap flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
                     <div>
                         <p className="font-sans text-lg font-semibold tracking-[-0.01em] text-ea-ink">

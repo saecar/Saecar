@@ -32,14 +32,14 @@ export default function ProjectCard({ project }: { project: ProjectItem }) {
     return (
         <article
             onClick={openDetail}
-            className="group flex h-full cursor-pointer flex-col rounded-[12px] border border-black/[0.08] bg-ea-sheet p-6 transition-[transform,border-color] duration-200 hover:-translate-y-[3px] hover:border-black/25"
+            className="group flex h-full cursor-pointer flex-col rounded-[12px] border border-white/10 bg-ea-sheet p-6 transition-[transform,border-color] duration-200 hover:-translate-y-[3px] hover:border-white/25"
         >
             <Link
                 href={detailHref}
                 prefetch
                 onClick={(event) => event.stopPropagation()}
                 aria-label={`Buka proyek ${displayTitle}`}
-                className="block aspect-[16/10] w-full overflow-hidden rounded-[12px] border border-black/[0.08] bg-ea-paper"
+                className="block aspect-[16/10] w-full overflow-hidden rounded-[12px] border border-white/10 bg-ea-paper"
             >
                 {imgUrl && !imageError ? (
                     <img
@@ -83,13 +83,13 @@ export default function ProjectCard({ project }: { project: ProjectItem }) {
                     {visibleStacks.map((stack) => (
                         <span
                             key={stack}
-                            className="rounded-[6px] border border-black/10 px-2 py-0.5 font-mono text-[11px] font-medium text-ea-ink/70"
+                            className="rounded-[6px] border border-white/10 px-2 py-0.5 font-mono text-[11px] font-medium text-ea-ink/70"
                         >
                             {stack}
                         </span>
                     ))}
                     {remainingCount > 0 && (
-                        <span className="rounded-[6px] border border-black/10 px-2 py-0.5 font-mono text-[11px] font-medium text-ea-ink/60">
+                        <span className="rounded-[6px] border border-white/10 px-2 py-0.5 font-mono text-[11px] font-medium text-ea-ink/60">
                             +{remainingCount}
                         </span>
                     )}

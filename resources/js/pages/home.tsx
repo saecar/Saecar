@@ -247,7 +247,7 @@ export default function Home({
                 id="ringkasan"
                 direction="fade"
                 anchor
-                className="site-wrap border-t border-black/10 py-24"
+                className="site-wrap border-t border-white/10 py-24"
             >
                 <dl className="grid grid-cols-1 gap-8 sm:grid-cols-3">
                     <div className="reveal" style={revealStyle(0)}>
@@ -278,7 +278,7 @@ export default function Home({
                 id="portofolio"
                 direction="fade"
                 anchor
-                className="site-wrap border-t border-black/10 py-24 lg:py-32"
+                className="site-wrap border-t border-white/10 py-24 lg:py-32"
             >
                 <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                     <div className="reveal" style={revealStyle(0)}>
@@ -309,7 +309,7 @@ export default function Home({
 
                 {featuredProjects.length === 0 ? (
                     <div
-                        className="reveal type-body rounded-[12px] border border-dashed border-black/15 bg-black px-6 py-10 text-center"
+                        className="reveal type-body rounded-[12px] border border-dashed border-white/15 bg-ea-sheet px-6 py-10 text-center"
                         style={revealStyle(100)}
                     >
                         Belum ada proyek yang dipublikasikan. Sinkronkan repo
@@ -326,15 +326,6 @@ export default function Home({
                                 <ProjectCard project={project} />
                             </div>
                         ))}
-                        {featuredProjects.length % 12 !== 0 && (
-                            <div className="reveal flex justify-center pt-8">
-                                <span>Lihat semua portofolio</span>
-                                <ArrowRightIcon
-                                    className="h-4 w-4 transition-transform duration-200"
-                                    strokeWidth={2}
-                                />
-                            </div>
-                        )}
                     </div>
                 )}
             </Reveal>
@@ -346,7 +337,7 @@ export default function Home({
                 id="harga-jasa"
                 direction="fade"
                 anchor
-                className="site-wrap border-t border-black/10 py-24 lg:py-32"
+                className="site-wrap border-t border-white/10 py-24 lg:py-32"
             >
                 <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                     <div className="reveal" style={revealStyle(0)}>
@@ -377,7 +368,7 @@ export default function Home({
 
                 {packages.length === 0 ? (
                     <div
-                        className="reveal type-body rounded-[12px] border border-dashed border-black/15 bg-black px-6 py-10 text-center"
+                        className="reveal type-body rounded-[12px] border border-dashed border-white/15 bg-ea-sheet px-6 py-10 text-center"
                         style={revealStyle(100)}
                     >
                         Belum ada paket jasa yang aktif saat ini.
@@ -388,7 +379,7 @@ export default function Home({
                             <article
                                 key={pkg.id}
                                 style={revealStyle(100 + index * 100)}
-                                className={`reveal flex h-full flex-col rounded-[12px] border bg-black p-6 transition-[transform,border-color] duration-200 hover:-translate-y-[3px] hover:border-skin var(--border-strong) ${pkg.is_popular ? 'border-skin' : ''}`}
+                                className={`reveal flex h-full flex-col rounded-[12px] border bg-ea-sheet p-6 transition-[transform,border-color] duration-200 hover:-translate-y-[3px] hover:border-white/25 ${pkg.is_popular ? 'border-white/25' : 'border-white/10'}`}
                             >
                                 <div>
                                     <div className="flex items-start justify-between gap-3">
@@ -470,7 +461,7 @@ export default function Home({
                 id="prestasi"
                 direction="fade"
                 anchor
-                className="site-wrap border-t border-black/10 py-24 lg:py-32"
+                className="site-wrap border-t border-white/10 py-24 lg:py-32"
             >
                 <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                     <div className="reveal" style={revealStyle(0)}>
@@ -497,7 +488,7 @@ export default function Home({
 
                 {featuredAchievements.length === 0 ? (
                     <div
-                        className="reveal type-body rounded-[12px] border border-dashed border-black/15 bg-black px-6 py-10 text-center"
+                        className="reveal type-body rounded-[12px] border border-dashed border-white/15 bg-ea-sheet px-6 py-10 text-center"
                         style={revealStyle(100)}
                     >
                         Belum ada data prestasi atau sertifikat yang dipublikasikan.
@@ -528,7 +519,7 @@ export default function Home({
                                             href={item.credential_url}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-ea-ink/75 transition-colors hover:text-skin"
+                                            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-ea-ink/75 transition-colors hover:text-ea-ink"
                                         >
                                             <span>Kredensial</span>
                                             <ArrowUpRightIcon
@@ -540,7 +531,7 @@ export default function Home({
                                         <Link
                                             href={AchievementWebController.index()}
                                             prefetch
-                                            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-ea-ink/75 transition-colors hover:text-skin"
+                                            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-ea-ink/75 transition-colors hover:text-ea-ink"
                                         >
                                             <span>Detail</span>
                                             <ArrowUpRightIcon

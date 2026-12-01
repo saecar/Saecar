@@ -33,7 +33,7 @@ type ContributionSectionProps = {
 export default function ContributionSection({
     id,
     fallbackEndDate,
-    className = 'site-wrap border-t border-black/10 py-24 lg:py-32',
+    className = 'site-wrap border-t border-white/10 py-24 lg:py-32',
     headingLevel = 'h2',
     reveal = false,
 }: ContributionSectionProps) {

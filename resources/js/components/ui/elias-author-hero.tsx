@@ -396,9 +396,9 @@ const AuthorInkFilters = (props: SVGProps<SVGSVGElement>) => {
                     values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"
                 />
                 <feComponentTransfer>
-                    <feFuncR type="table" tableValues="0.090 0.25 1 0.965" />
-                    <feFuncG type="table" tableValues="0.078 0.215 0.282 0.957" />
-                    <feFuncB type="table" tableValues="0.071 0.195 0.161 0.941" />
+                    <feFuncR type="table" tableValues="0.04 0.16 0.56 0.98" />
+                    <feFuncG type="table" tableValues="0.04 0.16 0.56 0.98" />
+                    <feFuncB type="table" tableValues="0.04 0.16 0.56 0.98" />
                 </feComponentTransfer>
             </filter>
 
@@ -453,7 +453,6 @@ const AuthorCoverLamp = (props: SVGProps<SVGSVGElement>) => {
         >
             <rect width="100" height="139" fill="var(--color-ea-paper)" />
             <circle cx="70" cy="86" r="28" fill="var(--color-ea-page)" />
-            fill="var(--color-ea-accent)"
             <rect
                 x="12"
                 y="112"
@@ -492,7 +491,6 @@ const AuthorCoverPath = (props: SVGProps<SVGSVGElement>) => {
             {...props}
         >
             <rect width="100" height="139" fill="var(--color-ea-page)" />
-            fill="var(--color-ea-accent)"
             <path
                 d="M92 139c-10-14-34-14-30-28s24-12 14-26-46-6-50-18"
                 fill="none"
@@ -521,7 +519,6 @@ const AuthorCoverSunrise = (props: SVGProps<SVGSVGElement>) => {
         >
             <rect width="100" height="139" fill="var(--color-ea-page)" />
             <circle cx="50" cy="96" r="36" fill="var(--color-ea-page)" />
-            fill="var(--color-ea-accent)"
             <rect y="96" width="100" height="43" fill="var(--color-ea-page)" />
             <rect
                 x="14"
@@ -2599,9 +2596,10 @@ export const BLOCK_CSS = `
 [data-slot='elias'],
 .ea-hero {
   --color-ea-page: var(--bg);
-  --color-ea-accent: var(--primary);
+  --color-ea-accent: var(--primary, #ff4a2b);
   --color-ea-ink: var(--text);
   --color-ea-muted: var(--text-muted);
+  --color-ea-sheet: var(--surface);
   --color-ea-paper: var(--surface-2);
 
   --font-ea-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
@@ -2825,7 +2823,7 @@ export const BLOCK_CSS = `
   min-height: 44px;
   padding-inline: 20px 5px;
   overflow: hidden;
-  border: 1px solid rgb(23 20 18 / 0.4);
+  border: 1px solid var(--border-strong);
   border-radius: 999px;
   color: var(--color-ea-ink);
   background: transparent;
@@ -3066,7 +3064,7 @@ export const BLOCK_CSS = `
 .ea-book-frame {
   position: relative;
   aspect-ratio: 324 / 207;
-  border: 1px solid rgb(23 20 18 / 0.14);
+  border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--color-ea-paper);
   container-type: size;
@@ -3118,9 +3116,9 @@ export const BLOCK_CSS = `
 
 .ea-letter-sheet {
   padding: 24px 22px 18px;
-  border: 1px solid rgb(23 20 18 / 0.18);
+  border: 1px solid var(--border-strong);
   border-radius: 4px;
-  background: var(--color-ea-page);
+  background: var(--surface);
 }
 
 .ea-letter-eyebrow {
@@ -3251,9 +3249,9 @@ export const BLOCK_CSS = `
   display: block;
   width: min(100%, 300px);
   aspect-ratio: 1.62;
-  border: 1px solid rgb(23 20 18 / 0.22);
+  border: 1px solid var(--border-strong);
   border-radius: 6px;
-  background: var(--color-ea-page);
+  background: var(--surface);
   container-type: inline-size;
   perspective: 900px;
 }
@@ -3265,15 +3263,15 @@ export const BLOCK_CSS = `
 .ea-envelope-letter {
   inset: 6% 7% auto;
   height: 86%;
-  border: 1px solid rgb(23 20 18 / 0.14);
+  border: 1px solid var(--border);
   border-radius: 3px;
-  background: var(--color-ea-page);
+  background: var(--surface-2);
 }
 
 .ea-envelope-side {
   inset: 0;
   border-radius: 6px;
-  background: var(--color-ea-page);
+  background: var(--surface);
 }
 
 .ea-envelope-left {
@@ -3287,7 +3285,7 @@ export const BLOCK_CSS = `
 .ea-envelope-bottom {
   inset: 0;
   border-radius: 6px;
-  background: var(--color-ea-page);
+  background: var(--surface);
   clip-path: polygon(0 100%, 50% 47%, 100% 100%);
 }
 
@@ -3301,7 +3299,7 @@ export const BLOCK_CSS = `
   position: absolute;
   inset: 0;
   border-radius: 6px 6px 0 0;
-  background="var(--color-ea-page)"
+  background: var(--surface-2);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
 
@@ -3636,10 +3634,12 @@ export const BLOCK_CSS = `
 }
 
 .ea-hero--marquee .ea-book-caption {
-  background: var(--color-ea-page);
-  padding: 4px 8px;
-  margin-inline: -8px;
-  border-radius: 4px;
+  background: rgba(10, 10, 10, 0.8);
+  backdrop-filter: blur(8px);
+  padding: 6px 10px;
+  margin-inline: 0;
+  border-radius: 8px;
+  border: 1px solid var(--border);
 }
 
 @media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
@@ -3880,7 +3880,7 @@ export const BLOCK_CSS = `
   width: var(--ea-book-depth);
   height: 96%;
   background: var(--color-ea-page);
-  border-right: 2px solid var(--color-ea-muted)
+  border-right: 2px solid var(--color-ea-muted);
   transform: translateX(50%) rotateY(90deg);
 }
 
@@ -3978,7 +3978,7 @@ export const BLOCK_CSS = `
 .ea-book-thumb-scrim {
   position: absolute;
   inset: 0;
-  background: rgb(var(--color-ea-ink) / 0.58);
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0.5) 0%, rgba(10, 10, 10, 0.85) 100%);
 }
 
 .ea-book-cover-inside {
