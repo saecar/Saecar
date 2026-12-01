@@ -2986,6 +2986,22 @@ export const BLOCK_CSS = `
   margin-block: -0.14em;
 }
 
+.ea-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: ea-marquee-rtl 22s linear infinite;
+}
+
+@keyframes ea-marquee-rtl {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-25%, 0, 0);
+  }
+}
+
 .ea-name-last--marquee {
   align-self: stretch;
 }
@@ -4045,7 +4061,8 @@ export const BLOCK_CSS = `
 
 @media (prefers-reduced-motion: reduce) {
   .ea-nav-status-dot::after,
-  .ea-letter-caret {
+  .ea-letter-caret,
+  .ea-marquee-track {
     animation: none;
   }
 }
