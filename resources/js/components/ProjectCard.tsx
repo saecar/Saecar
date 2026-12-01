@@ -1,5 +1,6 @@
 import { Link, router } from '@inertiajs/react';
 import { ArrowRightIcon } from 'lucide-react';
+import { useState } from 'react';
 import PortfolioWebController from '@/actions/App/Http/Controllers/Web/PortfolioController';
 import { formatProjectTitle, getProjectInitials, thumbnail_url } from '@/lib/format';
 import type { ProjectItem } from '@/types';
@@ -8,6 +9,7 @@ import type { ProjectItem } from '@/types';
 export const PORTFOLIO_MAX_TAGS = 3;
 
 export default function ProjectCard({ project }: { project: ProjectItem }) {
+    const [imageError, setImageError] = useState(false);
     const detailHref = PortfolioWebController.show(project.slug);
     const displayTitle = formatProjectTitle(project.title);
     const initials = getProjectInitials(displayTitle);
@@ -39,13 +41,15 @@ export default function ProjectCard({ project }: { project: ProjectItem }) {
                 aria-label={`Buka proyek ${displayTitle}`}
                 className="block aspect-[16/10] w-full overflow-hidden rounded-[12px] border border-black/[0.08] bg-ea-paper"
             >
-                {imgUrl ? (
+                {imgUrl && !imageError ? (
                     <img
+                        key={imgUrl}
                         src={imgUrl}
                         alt={displayTitle}
                         className="h-full w-full object-cover"
                         loading="lazy"
                         decoding="async"
+                        onError={() => setImageError(true)}
                     />
                 ) : (
                     <span className="flex h-full w-full items-center justify-center bg-ea-paper">
