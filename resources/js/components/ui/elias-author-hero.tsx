@@ -2046,7 +2046,7 @@ const FeaturedBook = () => {
 
             <figcaption className="ea-book-caption flex items-center gap-3">
                 <m.span
-                    className="ea-book-label text-ea-ink mr-auto text-[15px] font-medium whitespace-nowrap"
+                    className="ea-book-label text-ea-ink mr-auto min-w-0 text-[15px] font-medium whitespace-nowrap"
                     initial={
                         defer ? false : { opacity: 0, transform: 'translateX(-12px)' }
                     }
@@ -2071,7 +2071,7 @@ const FeaturedBook = () => {
                     </m.span>
                 </m.span>
                 <m.span
-                    className="ea-book-topics text-ea-muted font-ea-mono text-[12px] whitespace-nowrap"
+                    className="ea-book-topics text-ea-muted font-ea-mono min-w-0 shrink text-[12px] whitespace-nowrap"
                     initial={defer ? false : { opacity: 0 }}
                     animate={defer ? undefined : started ? { opacity: 1 } : undefined}
                     transition={
