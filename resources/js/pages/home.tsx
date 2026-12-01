@@ -200,7 +200,7 @@ export default function Home({
 
     return (
         <AppLayout>
-            <div className="pt-24">
+            <div>
             <Head title="Beranda - Saecar Fadhillah" />
 
             <Elias

@@ -24,7 +24,7 @@ export default function ProjectCard({ project }: { project: ProjectItem }) {
     );
 
     const openDetail = () => {
-        router.visit(detailUrl);
+        router.visit(detailHref);
     };
 
     return (

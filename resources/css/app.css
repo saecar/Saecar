@@ -551,9 +551,14 @@ textarea:focus-visible,
 }
 .hover-spotlight:hover::after { opacity: 1; }
 
-/* Outline marquee letters */
+/* Outline marquee letters D and H */
 .ea-marquee-outline-char {
     color: transparent;
-    -webkit-text-stroke: 1.5px var(--text);
-    text-stroke: 1.5px var(--text);
+    -webkit-text-stroke: 1.5px #ff4a2b;
+    text-stroke: 1.5px #ff4a2b;
+}
+
+/* Sembunyikan HeroNavbar Elias - hanya AppLayout navbar yang tampil */
+.ea-nav {
+    display: none;
 }

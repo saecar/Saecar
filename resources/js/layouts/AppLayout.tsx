@@ -67,9 +67,9 @@ export default function AppLayout({
     return (
         <div className="flex min-h-screen flex-col bg-ea-page font-sans text-ea-ink">
             {!hideHeader && (
-                <header className="border-b border-[var(--border)]">
+                <header className="border-b border-black/10">
                     <div className="site-wrap">
-                        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] py-2 text-xs">
+                        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.06] py-2 text-xs">
                             <p className="font-mono text-[11px] font-medium tracking-[0.06em] text-ea-ink/65 uppercase">
                                 Open for work · Proyek baru
                             </p>
@@ -335,7 +335,7 @@ export default function AppLayout({
 
             <main className="flex-1">{children}</main>
 
-            <footer className="border-t border-[var(--border)] py-12">
+            <footer className="border-t border-black/10 py-12">
                 <div className="site-wrap flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
                     <div>
                         <p className="font-sans text-lg font-semibold tracking-[-0.01em] text-ea-ink">
