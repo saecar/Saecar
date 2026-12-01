@@ -5,30 +5,30 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
 @theme {
-    --bg: #0a0a0a;
-    --surface: #141414;
-    --surface-2: #1c1c1c;
-    --border: rgba(255, 255, 255, 0.12);
-    --border-strong: rgba(255, 255, 255, 0.24);
-    --text: #fafafa;
-    --text-muted: #a1a1aa;
-    --text-faint: #71717a;
+    --bg: #f6f4f0;
+    --surface: #fbfaf7;
+    --surface-2: #eae6dd;
+    --border: rgba(23, 20, 18, 0.12);
+    --border-strong: rgba(23, 20, 18, 0.24);
+    --text: #171412;
+    --text-muted: #655f59;
+    --text-faint: #867f78;
     --primary: #ff4a2b;
 
-    --color-background: #0a0a0a;
-    --color-foreground: #fafafa;
-    --color-border: rgba(255, 255, 255, 0.12);
-    --color-border-strong: rgba(255, 255, 255, 0.24);
-    --color-skin: rgba(255, 255, 255, 0.14);
+    --color-background: #f6f4f0;
+    --color-foreground: #171412;
+    --color-border: rgba(23, 20, 18, 0.12);
+    --color-border-strong: rgba(23, 20, 18, 0.24);
+    --color-skin: rgba(23, 20, 18, 0.14);
 
-    --color-ea-page: #0a0a0a;
-    --color-ea-surface: #141414;
-    --color-ea-surface-2: #1c1c1c;
-    --color-ea-sheet: #141414;
-    --color-ea-paper: #1c1c1c;
-    --color-ea-ink: #fafafa;
-    --color-ea-body: #d4d4d8;
-    --color-ea-muted: #a1a1aa;
+    --color-ea-page: #f6f4f0;
+    --color-ea-surface: #efece5;
+    --color-ea-surface-2: #e2ddd2;
+    --color-ea-sheet: #fbfaf7;
+    --color-ea-paper: #eae6dd;
+    --color-ea-ink: #171412;
+    --color-ea-body: #3d3834;
+    --color-ea-muted: #655f59;
     --color-ea-accent: #ff4a2b;
 
     --font-sans:
@@ -75,36 +75,9 @@
     }
 }
 
-/* Background effects */
+/* Clean editorial canvas background */
 html {
-    background-image: 
-        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-    background-size: 64px 64px;
-    background-attachment: fixed;
-}
-
-/* Subtle radial glow behind hero */
-body::before {
-    content: '';
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    pointer-events: none;
-    background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.06) 0%, transparent 50%),
-                radial-gradient(ellipse at 70% 80%, rgba(255,255,255,0.04) 0%, transparent 50%);
-    z-index: -1;
-}
-
-/* Subtle noise grain */
-body::after {
-    content: '';
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.9' numOctaves='4' seed='1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-    background-size: cover;
-    opacity: 0.03;
-    z-index: -1;
+    background-color: var(--bg);
 }
 
 /* Scrollbar */
@@ -219,9 +192,9 @@ textarea:focus-visible,
     min-height: 44px;
     padding: 0 1.25rem;
     border-radius: 9999px;
-    border: 1px solid var(--color-border);
-    background-color: var(--color-foreground);
-    color: var(--color-background);
+    border: 1px solid rgba(23, 20, 18, 0.16);
+    background-color: var(--surface);
+    color: var(--text);
     font-family: var(--font-sans);
     font-size: 0.875rem;
     font-weight: 500;
@@ -234,32 +207,33 @@ textarea:focus-visible,
 }
 
 .btn-pill:hover:not(:disabled) {
-    border-color: var(--color-border-strong);
-    background-color: var(--color-foreground);
-    color: var(--color-background);
+    border-color: rgba(23, 20, 18, 0.35);
+    background-color: var(--surface-2);
+    color: var(--text);
 }
 
 .btn-pill-secondary {
-    border: 1px solid var(--color-border);
+    border: 1px solid rgba(23, 20, 18, 0.16);
     background-color: transparent;
-    color: var(--color-foreground);
+    color: var(--text);
 }
 
 .btn-pill-secondary:hover:not(:disabled) {
-    border-color: var(--color-border-strong);
-    background-color: rgba(255,255,255,0.05);
+    border-color: rgba(23, 20, 18, 0.35);
+    background-color: rgba(23, 20, 18, 0.04);
 }
 
 .btn-pill-primary {
-    border: none;
-    background-color: var(--color-foreground);
-    color: var(--color-background);
+    border: 1px solid var(--text);
+    background-color: var(--text);
+    color: var(--bg);
     font-weight: 600;
 }
 
 .btn-pill-primary:hover:not(:disabled) {
-    background-color: #e4e4e7;
-    color: var(--color-background);
+    background-color: #2c2724;
+    border-color: #2c2724;
+    color: var(--bg);
 }
 
 /* Reveal anchor */
@@ -569,14 +543,9 @@ textarea:focus-visible,
 }
 .hover-spotlight:hover::after { opacity: 1; }
 
-/* Outline marquee letters D and H */
+/* Outline marquee letters */
 .ea-marquee-outline-char {
     color: transparent;
-    -webkit-text-stroke: 1.5px #ff4a2b;
-    text-stroke: 1.5px #ff4a2b;
-}
-
-/* Sembunyikan HeroNavbar Elias - hanya AppLayout navbar yang tampil */
-.ea-nav {
-    display: none !important;
+    -webkit-text-stroke: 1.5px var(--text);
+    text-stroke: 1.5px var(--text);
 }

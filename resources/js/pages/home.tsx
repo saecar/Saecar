@@ -9,7 +9,7 @@ import PortfolioWebController from '@/actions/App/Http/Controllers/Web/Portfolio
 import ServicePricingWebController from '@/actions/App/Http/Controllers/Web/ServicePricingController';
 import ContributionSection from '@/components/ContributionSection';
 import ProjectCard from '@/components/ProjectCard';
-import { Reveal, revealStyle, useScrollPast } from '@/components/Reveal';
+import { Reveal, revealStyle } from '@/components/Reveal';
 import Elias, { type EliasBook } from '@/components/ui/elias-author-hero';
 import AppLayout from '@/layouts/AppLayout';
 import {
@@ -170,7 +170,6 @@ export default function Home({
     packages,
     stats,
 }: HomeProps) {
-    const heroDetailsRevealed = useScrollPast(40);
     const [carouselProjects, setCarouselProjects] = useState<ProjectItem[]>(featuredProjects);
 
     useEffect(() => {
@@ -199,21 +198,46 @@ export default function Home({
     const projectSlides = activeCarouselItems.map(projectToBookSlide);
 
     return (
-        <AppLayout>
+        <AppLayout hideHeader>
             <div>
             <Head title="Beranda - Saecar Fadhillah" />
 
             <Elias
                 showCursor={false}
                 splashKey="saecar:splash:seen:v1"
-                deferDetailsOnScroll
-                detailsRevealed={heroDetailsRevealed}
                 scrollCueLabel="Scroll"
                 brand={{ name: 'Saecar', href: HomeWebController.index.url() }}
                 name={{ first: 'Saecar', last: 'Fadhillah' }}
                 marquee
-                outlineLastLetters={['D', 'H']}
                 motion={{ depth: { portrait: 0 } }}
+                navLinks={{
+                    left: [
+                        {
+                            label: 'Beranda',
+                            href: HomeWebController.index.url(),
+                            active: true,
+                        },
+                        {
+                            label: 'Portofolio',
+                            href: '#portofolio',
+                        },
+                    ],
+                    right: [
+                        {
+                            label: 'Prestasi',
+                            href: '#prestasi',
+                        },
+                        {
+                            label: 'Harga Jasa',
+                            href: '#harga-jasa',
+                        },
+                    ],
+                }}
+                navCta={{
+                    label: 'Chat',
+                    href: ChatWebController.index.url(),
+                }}
+                navStatus={{ label: 'Open for work', detail: 'Proyek baru' }}
                 intro={{
                     roles: ['Web Developer', 'Laravel', 'Fullstack'],
                     headline: [
@@ -247,7 +271,7 @@ export default function Home({
                 id="ringkasan"
                 direction="fade"
                 anchor
-                className="site-wrap border-t border-white/10 py-24"
+                className="site-wrap border-t border-black/10 py-24"
             >
                 <dl className="grid grid-cols-1 gap-8 sm:grid-cols-3">
                     <div className="reveal" style={revealStyle(0)}>
@@ -278,7 +302,7 @@ export default function Home({
                 id="portofolio"
                 direction="fade"
                 anchor
-                className="site-wrap border-t border-white/10 py-24 lg:py-32"
+                className="site-wrap border-t border-black/10 py-24 lg:py-32"
             >
                 <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                     <div className="reveal" style={revealStyle(0)}>
@@ -309,7 +333,7 @@ export default function Home({
 
                 {featuredProjects.length === 0 ? (
                     <div
-                        className="reveal type-body rounded-[12px] border border-dashed border-white/15 bg-ea-sheet px-6 py-10 text-center"
+                        className="reveal type-body rounded-[12px] border border-dashed border-black/15 bg-ea-sheet px-6 py-10 text-center"
                         style={revealStyle(100)}
                     >
                         Belum ada proyek yang dipublikasikan. Sinkronkan repo
@@ -337,7 +361,7 @@ export default function Home({
                 id="harga-jasa"
                 direction="fade"
                 anchor
-                className="site-wrap border-t border-white/10 py-24 lg:py-32"
+                className="site-wrap border-t border-black/10 py-24 lg:py-32"
             >
                 <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                     <div className="reveal" style={revealStyle(0)}>
@@ -368,7 +392,7 @@ export default function Home({
 
                 {packages.length === 0 ? (
                     <div
-                        className="reveal type-body rounded-[12px] border border-dashed border-white/15 bg-ea-sheet px-6 py-10 text-center"
+                        className="reveal type-body rounded-[12px] border border-dashed border-black/15 bg-ea-sheet px-6 py-10 text-center"
                         style={revealStyle(100)}
                     >
                         Belum ada paket jasa yang aktif saat ini.
@@ -379,7 +403,7 @@ export default function Home({
                             <article
                                 key={pkg.id}
                                 style={revealStyle(100 + index * 100)}
-                                className={`reveal flex h-full flex-col rounded-[12px] border bg-ea-sheet p-6 transition-[transform,border-color] duration-200 hover:-translate-y-[3px] hover:border-white/25 ${pkg.is_popular ? 'border-white/25' : 'border-white/10'}`}
+                                className={`reveal flex h-full flex-col rounded-[12px] border bg-ea-sheet p-6 transition-[transform,border-color] duration-200 hover:-translate-y-[3px] hover:border-black/25 ${pkg.is_popular ? 'border-black/30' : 'border-black/10'}`}
                             >
                                 <div>
                                     <div className="flex items-start justify-between gap-3">
@@ -461,7 +485,7 @@ export default function Home({
                 id="prestasi"
                 direction="fade"
                 anchor
-                className="site-wrap border-t border-white/10 py-24 lg:py-32"
+                className="site-wrap border-t border-black/10 py-24 lg:py-32"
             >
                 <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                     <div className="reveal" style={revealStyle(0)}>
@@ -488,7 +512,7 @@ export default function Home({
 
                 {featuredAchievements.length === 0 ? (
                     <div
-                        className="reveal type-body rounded-[12px] border border-dashed border-white/15 bg-ea-sheet px-6 py-10 text-center"
+                        className="reveal type-body rounded-[12px] border border-dashed border-black/15 bg-ea-sheet px-6 py-10 text-center"
                         style={revealStyle(100)}
                     >
                         Belum ada data prestasi atau sertifikat yang dipublikasikan.

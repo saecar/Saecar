@@ -2339,7 +2339,7 @@ const HeroSection = () => {
 
                                     {MARQUEE ? (
                                         <>
-                                            <span className="ea-name-first ea-name-first--marquee overflow-hidden text-ea-ink">
+                                            <span className="ea-name-first ea-name-first--marquee overflow-hidden text-ea-accent">
                                                 <m.span
                                                     className="block"
                                                     style={{ y: firstY }}
@@ -2823,7 +2823,7 @@ export const BLOCK_CSS = `
   min-height: 44px;
   padding-inline: 20px 5px;
   overflow: hidden;
-  border: 1px solid var(--border-strong);
+  border: 1px solid rgb(23 20 18 / 0.4);
   border-radius: 999px;
   color: var(--color-ea-ink);
   background: transparent;
@@ -3064,7 +3064,7 @@ export const BLOCK_CSS = `
 .ea-book-frame {
   position: relative;
   aspect-ratio: 324 / 207;
-  border: 1px solid var(--border);
+  border: 1px solid rgb(23 20 18 / 0.14);
   border-radius: 10px;
   background: var(--color-ea-paper);
   container-type: size;
@@ -3116,7 +3116,7 @@ export const BLOCK_CSS = `
 
 .ea-letter-sheet {
   padding: 24px 22px 18px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid rgb(23 20 18 / 0.18);
   border-radius: 4px;
   background: var(--surface);
 }
@@ -3249,7 +3249,7 @@ export const BLOCK_CSS = `
   display: block;
   width: min(100%, 300px);
   aspect-ratio: 1.62;
-  border: 1px solid var(--border-strong);
+  border: 1px solid rgb(23 20 18 / 0.22);
   border-radius: 6px;
   background: var(--surface);
   container-type: inline-size;
@@ -3263,9 +3263,9 @@ export const BLOCK_CSS = `
 .ea-envelope-letter {
   inset: 6% 7% auto;
   height: 86%;
-  border: 1px solid var(--border);
+  border: 1px solid rgb(23 20 18 / 0.14);
   border-radius: 3px;
-  background: var(--surface-2);
+  background: var(--color-ea-page);
 }
 
 .ea-envelope-side {
@@ -3634,12 +3634,10 @@ export const BLOCK_CSS = `
 }
 
 .ea-hero--marquee .ea-book-caption {
-  background: rgba(10, 10, 10, 0.8);
-  backdrop-filter: blur(8px);
-  padding: 6px 10px;
-  margin-inline: 0;
-  border-radius: 8px;
-  border: 1px solid var(--border);
+  background: var(--color-ea-page);
+  padding: 4px 8px;
+  margin-inline: -8px;
+  border-radius: 4px;
 }
 
 @media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
@@ -3978,7 +3976,7 @@ export const BLOCK_CSS = `
 .ea-book-thumb-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(10, 10, 10, 0.5) 0%, rgba(10, 10, 10, 0.85) 100%);
+  background: linear-gradient(180deg, rgba(246, 244, 240, 0.55) 0%, rgba(234, 230, 221, 0.82) 100%);
 }
 
 .ea-book-cover-inside {
