@@ -2046,7 +2046,7 @@ const FeaturedBook = () => {
 
             <figcaption className="ea-book-caption flex items-center gap-3">
                 <m.span
-                    className="ea-book-label text-ea-ink mr-auto min-w-0 text-[15px] font-medium whitespace-nowrap"
+                    className="ea-book-label text-ea-ink mr-auto shrink-0 text-[15px] font-medium whitespace-nowrap"
                     initial={
                         defer ? false : { opacity: 0, transform: 'translateX(-12px)' }
                     }
